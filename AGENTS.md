@@ -34,3 +34,11 @@ then open http://localhost:8000/dashboard.html.
 Each job works in its own git worktree, a full checkout of the repo at
 `.worktrees/<job-id>` (gitignored). A tool run from the repo root that doesn't
 read `.gitignore` sees those copies too; exclude `.worktrees/` in its config.
+
+### Windows
+
+The factory runs on Windows with Git for Windows (Git Bash) and the GitHub CLI
+(`gh`) on `PATH`. `factory/checks.sh` always runs under Git Bash, never WSL.
+`.gitattributes` keeps `factory/bin/*` and `*.sh` in LF so their shebangs work
+from Git Bash; if one still fails, call it through Python instead, e.g.
+`python factory/bin/job queue`.
