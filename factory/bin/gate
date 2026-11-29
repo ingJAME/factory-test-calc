@@ -74,7 +74,8 @@ def find_bash():
 
 def run_checks(worktree):
     start = time.monotonic()
-    res = subprocess.run([find_bash(), CHECKS.as_posix()], cwd=worktree, capture_output=True, text=True)
+    res = subprocess.run([find_bash(), CHECKS.as_posix()], cwd=worktree, capture_output=True, text=True,
+                         encoding="utf-8", errors="replace")
     return res.returncode, res.stdout + res.stderr, int(time.monotonic() - start)
 
 
