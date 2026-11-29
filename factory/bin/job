@@ -551,7 +551,7 @@ def cmd_create(number):
     issue = fetch_issue(number)
     if issue["state"] != "OPEN":
         die(f"issue #{number} is {issue['state'].lower()}")
-    if LABELS["queue"] not in {l["name"] for l in issue["labels"]}:
+    if LABELS["queue"].lower() not in {l["name"].lower() for l in issue["labels"]}:
         die(f"issue #{number} isn't labeled {LABELS['queue']}")
     JOBS.mkdir(parents=True, exist_ok=True)
     numbers = [int(p.name.split("-")[0]) for p in JOBS.iterdir() if p.name[:3].isdigit()]
